@@ -1,0 +1,17 @@
+{
+  "name": "ichbineinhai",
+  "short_name": "Hai",
+  "description": "Eine simple Hai-Website. Nicht fragen. Einfach Hai.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071821",
+  "theme_color": "#0c2a3a",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
