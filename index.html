@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0c2a3a" />
+  <meta name="theme-color" content="#0a0f1a" />
   <meta name="color-scheme" content="dark" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%88%3C/text%3E%3C/svg%3E" />
   <title>ichbineinhai 🦈</title>
@@ -15,16 +15,16 @@
   <meta property="og:type" content="website" />
   <style>
     :root {
-      --bg: #071821;
-      --bg2: #0c2a3a;
-      --water: #103a52;
-      --foam: #d7f3ff;
-      --accent: #5fd3ff;
-      --accent2: #8ff0d2;
-      --text: #eaf8ff;
-      --muted: #a9c7d6;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #05070d;
+      --bg2: #0a0f1a;
+      --water: #0f1a24;
+      --foam: #f3fbff;
+      --accent: #39ff9f; /* neon green */
+      --accent2: #ff5ecb; /* pink */
+      --text: #eef7ff;
+      --muted: #9ab0bf;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * { box-sizing: border-box; }
@@ -34,7 +34,7 @@
     }
 
     ::selection {
-      background: rgba(95, 211, 255, 0.28);
+      background: rgba(255, 94, 203, 0.35);
       color: var(--foam);
     }
 
@@ -43,8 +43,8 @@
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(1200px 600px at 80% -10%, #1a5b7a 0%, transparent 60%),
-        radial-gradient(800px 400px at 10% 10%, #164a5d 0%, transparent 60%),
+        radial-gradient(900px 500px at 85% -10%, rgba(255, 94, 203, 0.22) 0%, transparent 60%),
+        radial-gradient(700px 380px at 10% 10%, rgba(57, 255, 159, 0.16) 0%, transparent 60%),
         linear-gradient(180deg, var(--bg2), var(--bg));
       min-height: 100vh;
       overflow-x: hidden;
@@ -107,11 +107,11 @@
     .brand span { color: var(--accent); }
     .tag {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: #ffd0ef;
       padding: 8px 14px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255,94,203,0.28);
       border-radius: 999px;
-      background: rgba(255,255,255,0.03);
+      background: rgba(255,94,203,0.08);
     }
 
     .hero {
@@ -183,9 +183,9 @@
       outline-offset: 3px;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #4ab8e6);
-      color: #042231;
-      box-shadow: 0 10px 30px rgba(95, 211, 255, 0.25);
+      background: linear-gradient(135deg, var(--accent), #7dffbf);
+      color: #03140d;
+      box-shadow: 0 10px 30px rgba(57, 255, 159, 0.28);
     }
     .btn-ghost {
       background: rgba(255,255,255,0.04);
@@ -209,7 +209,7 @@
       position: absolute;
       width: 220px;
       height: 220px;
-      background: radial-gradient(circle, rgba(95,211,255,0.25), transparent 70%);
+      background: radial-gradient(circle, rgba(255,94,203,0.28), transparent 70%);
       top: -60px;
       right: -40px;
       border-radius: 50%;
@@ -234,18 +234,18 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(143, 240, 210, 0.1);
-      color: #b8f5e2;
+      background: rgba(57, 255, 159, 0.08);
+      color: #a8ffd8;
       font-size: 0.85rem;
       font-weight: 600;
-      border: 1px solid rgba(143, 240, 210, 0.2);
+      border: 1px solid rgba(57, 255, 159, 0.22);
     }
     .dot {
       width: 8px;
       height: 8px;
-      background: #7ff0c8;
+      background: #39ff9f;
       border-radius: 50%;
-      box-shadow: 0 0 0 4px rgba(127,240,200,0.12);
+      box-shadow: 0 0 0 4px rgba(57,255,159,0.14);
       animation: pulse 1.8s infinite;
     }
     @keyframes pulse {
@@ -272,7 +272,7 @@
     }
     .card:hover {
       transform: translateY(-2px);
-      border-color: rgba(95, 211, 255, 0.28);
+      border-color: rgba(255, 94, 203, 0.35);
     }
     .icon {
       width: 44px;
@@ -280,7 +280,7 @@
       display: grid;
       place-items: center;
       border-radius: 12px;
-      background: rgba(95, 211, 255, 0.12);
+      background: rgba(57, 255, 159, 0.1);
       color: var(--accent);
       font-size: 1.3rem;
       margin-bottom: 14px;
@@ -300,8 +300,8 @@
       margin-top: 28px;
       padding: 22px 24px;
       border-radius: 18px;
-      background: linear-gradient(90deg, rgba(95,211,255,0.1), rgba(143,240,210,0.06));
-      border: 1px solid rgba(95,211,255,0.18);
+      background: linear-gradient(90deg, rgba(57,255,159,0.08), rgba(255,94,203,0.08));
+      border: 1px solid rgba(255,94,203,0.2);
       display: flex;
       align-items: flex-start;
       gap: 16px;
@@ -331,7 +331,7 @@
 </head>
 <body id="top">
   <noscript>
-    <div style="padding:12px 16px;background:#103a52;color:#eaf8ff;text-align:center;font-family:system-ui,sans-serif;">
+    <div style="padding:12px 16px;background:#121826;color:#eef7ff;border-bottom:1px solid rgba(255,94,203,0.25);text-align:center;font-family:system-ui,sans-serif;">
       Diese Seite funktioniert auch ohne JavaScript. 🦈
     </div>
   </noscript>
