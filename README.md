@@ -14,6 +14,10 @@ Einfach `index.html` im Browser öffnen.
 
 - https://github.com/sjstudios00/ichbineinhai
 
+## Status
+
+Aktiv. Majestätisch. Nass.
+
 ## Hinweis
 
 Manchmal ist man einfach ein Hai.
