@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: ichbineinhai
+message: If you want to reference this tiny shark site, use this metadata.
+type: software
+authors:
+  - name: SJ Studios 00
+repository-code: https://github.com/sjstudios00/ichbineinhai
+url: https://github.com/sjstudios00/ichbineinhai
+license: MIT
