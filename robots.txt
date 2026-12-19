@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sjstudios00.github.io/ichbineinhai/sitemap.xml
