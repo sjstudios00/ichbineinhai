@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ichbineinhai 🦈</title>
+  <meta name="description" content="Eine simple Hai-Website. Nicht fragen. Einfach Hai." />
+  <style>
+    :root {
+      --bg: #071821;
+      --bg2: #0c2a3a;
+      --water: #103a52;
+      --foam: #d7f3ff;
+      --accent: #5fd3ff;
+      --accent2: #8ff0d2;
+      --text: #eaf8ff;
+      --muted: #a9c7d6;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, #1a5b7a 0%, transparent 60%),
+        radial-gradient(800px 400px at 10% 10%, #164a5d 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04);
+      animation: rise linear infinite;
+    }
+    .bubble:nth-child(1) { left: 8%; width: 24px; height: 24px; animation-duration: 14s; }
+    .bubble:nth-child(2) { left: 22%; width: 14px; height: 14px; animation-duration: 10s; animation-delay: 2s; }
+    .bubble:nth-child(3) { left: 38%; width: 40px; height: 40px; animation-duration: 18s; animation-delay: 1s; }
+    .bubble:nth-child(4) { left: 55%; width: 18px; height: 18px; animation-duration: 12s; animation-delay: 4s; }
+    .bubble:nth-child(5) { left: 70%; width: 30px; height: 30px; animation-duration: 16s; animation-delay: 3s; }
+    .bubble:nth-child(6) { left: 86%; width: 12px; height: 12px; animation-duration: 9s; animation-delay: 5s; }
+    .bubble:nth-child(7) { left: 92%; width: 26px; height: 26px; animation-duration: 15s; animation-delay: 0s; }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 0.7; }
+      100% { transform: translateY(-120vh) translateX(20px); opacity: 0; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.1rem;
+      color: var(--foam);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent2);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.6rem, 7vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -1.5px;
+    }
+    h1 .shark {
+      display: inline-block;
+      filter: drop-shadow(0 10px 30px rgba(95, 211, 255, 0.25));
+      transform-origin: center;
+      animation: bob 3.5s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .lead {
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #cfe6f1;
+      max-width: 640px;
+      margin: 0 0 28px;
+    }
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4ab8e6);
+      color: #042231;
+      box-shadow: 0 10px 30px rgba(95, 211, 255, 0.25);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .shark-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .shark-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(95,211,255,0.25), transparent 70%);
+      top: -60px;
+      right: -40px;
+      border-radius: 50%;
+    }
+    .big-shark {
+      font-size: 8rem;
+      line-height: 1;
+      display: block;
+      margin: 10px 0 16px;
+      filter: drop-shadow(0 18px 24px rgba(0,0,0,0.3));
+    }
+    .shark-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+    .status {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(143, 240, 210, 0.1);
+      color: #b8f5e2;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(143, 240, 210, 0.2);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #7ff0c8;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(127,240,200,0.12);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(127,240,200,0.12); }
+      50% { box-shadow: 0 0 0 8px rgba(127,240,200,0.06); }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(4px);
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(95, 211, 255, 0.12);
+      color: var(--accent);
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .fact {
+      margin-top: 28px;
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, rgba(95,211,255,0.1), rgba(143,240,210,0.06));
+      border: 1px solid rgba(95,211,255,0.18);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .fact strong { color: var(--foam); }
+    .fact p { margin: 0; color: #cfe6f1; line-height: 1.7; }
+
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: #8fb1c2;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="bubbles" aria-hidden="true">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">ichbin<span>einhai</span></a>
+      <div class="tag">simple. nass. legendär.</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Willkommen im Ozean</div>
+          <h1>Ich bin ein<br />Hai. <span class="shark" aria-label="Hai">🦈</span></h1>
+          <p class="lead">
+            Keine komplizierte App. Kein Dashboard. Kein Meeting.
+            Nur eine ehrliche, kleine Website mit einer klaren Botschaft:
+            manchmal ist man einfach ein Hai.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#facts">Warum Hai?</a>
+            <a class="btn btn-ghost" href="https://github.com/sjstudios00/ichbineinhai" target="_blank" rel="noopener noreferrer">Repo auf GitHub</a>
+          </div>
+        </div>
+
+        <aside class="shark-card" aria-label="Hai Status">
+          <span class="big-shark">🦈</span>
+          <p>Aktueller Zustand: majestätisch durch das Internet gleiten.</p>
+          <div class="status"><span class="dot"></span>Hai-Modus: aktiv</div>
+        </aside>
+      </section>
+
+      <section class="grid" id="facts">
+        <article class="card">
+          <div class="icon">🌊</div>
+          <h3>Tiefenentspannt</h3>
+          <p>Diese Seite macht genau das, was sie soll. Kein Schnickschnack, nur gute Vibes und ein bisschen Salzwasser-Atmosphäre.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚡</div>
+          <h3>Schnell wie ein Hai</h3>
+          <p>Eine einzige HTML-Datei. Lädt schnell, funktioniert überall und braucht keinen komplizierten Build-Prozess.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🫧</div>
+          <h3>Wissenschaftlich belegt*</h3>
+          <p>*Nicht wirklich wissenschaftlich. Aber wer diese Website öffnet, fühlt sich mindestens 12% mehr nach Ozean.</p>
+        </article>
+      </section>
+
+      <div class="fact">
+        <div class="icon" style="margin:0; flex-shrink:0;">💡</div>
+        <p><strong>Hai-Fakt:</strong> Haie gibt es seit über 400 Millionen Jahren. Diese Website gibt es seit gerade eben. Beide sind auf ihre eigene Art beeindruckend.</p>
+      </div>
+    </main>
+
+    <footer>
+      <div>© 2026 ichbineinhai · gemacht mit Wasser und ein bisschen HTML</div>
+      <div><a href="https://github.com/sjstudios00/ichbineinhai" target="_blank" rel="noopener noreferrer">github.com/sjstudios00/ichbineinhai</a></div>
+    </footer>
+  </div>
+</body>
+</html>
